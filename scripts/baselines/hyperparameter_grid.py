@@ -280,7 +280,7 @@ def make_sim_qed_evaluator(target_smiles: str):
 
 
 # ---------------------------------------------------------------------------
-#  Metric, matching analysis/paper/xai_vs_no_xai_ic50mpro_extended.ipynb
+#  Metric, matching scripts/stats/medchem_stats.py
 # ---------------------------------------------------------------------------
 def top1_auc(trace: list[dict], budget: int, floor: float = 0.0) -> float:
     """Mean best-so-far score over the budget, by the trapezoidal rule.

@@ -81,30 +81,29 @@ def render_latex(tables: dict[str, list[dict]]) -> str:
         r"\caption{Classical baseline performance across hyperparameter settings at a"
         r" 50 oracle call budget. \emph{Calls to first update} is the number of oracle"
         r" calls each configuration consumes before it takes a single optimisation"
-        r" step; a value at or above the budget means the reported score is the best of"
-        r" that many sampled molecules, with no optimisation performed. Top-1 AUC uses"
-        r" the trapezoidal rule throughout. Uncertainties are standard deviations over"
-        r" $n$ runs.}",
+        r" step. Uncertainties are standard deviations over 5 runs for"
+        r" IC$_{50}$-QED-Novel and over the 20 reference molecules for Sim-QED.}",
         r"\label{tab:baseline-hyperparameters}",
-        r"\begin{tabular}{llrrc}",
+        r"\begin{tabular}{llrc}",
         r"\toprule",
-        r"Method & Configuration & Calls to first update & $n$ & Top-1 AUC \\",
+        r"Method & Configuration & Calls to first update & Top-1 AUC \\",
     ]
     for task, rows in tables.items():
         out.append(r"\midrule")
-        out.append(rf"\multicolumn{{5}}{{l}}{{\textit{{{TASK_NAMES[task]}}}}} \\")
+        out.append(rf"\multicolumn{{4}}{{l}}{{\textit{{{TASK_NAMES[task]}}}}} \\")
         last_method = None
         for row in rows:
             method = METHOD_NAMES.get(row["method"], row["method"])
             shown = method if method != last_method else ""
             last_method = method
             label = row["label"].replace("/", "/ ").replace("_", r"\_")
-            if is_default(row["method"], row["label"]):
+            # The hill-climber is ours, not a mol-opt method, so it has no
+            # upstream default to mark.
+            if is_default(row["method"], row["label"]) and row["method"] != "hill_climb":
                 label = rf"{label} \textsuperscript{{\dag}}"
             out.append(
                 rf"{shown} & {label} & {row['calls_before_first_update']} & "
-                rf"{row['n_runs']} & "
-                rf"${row['auc_mean']:.3f} \pm {row['auc_std']:.3f}$ \\"
+                rf"${row['auc_mean']:.2f} \pm {row['auc_std']:.2f}$ \\"
             )
     out += [
         r"\bottomrule",

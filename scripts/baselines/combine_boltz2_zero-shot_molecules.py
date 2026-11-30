@@ -1,9 +1,10 @@
 import json
-import pandas as pd
-import os
 from pathlib import Path
 
-folder_path = Path("/Users/ahunklinger/Coding/molecule-optimization-agent/data/results/zero_shot")
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[2]
+folder_path = ROOT / "data/results/zero_shot"
 targets = ["boltz2_mgyp", "boltz2_trib2"]
 prompt_styles = ["task", "generic"]
 
